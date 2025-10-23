@@ -1,8 +1,8 @@
 const API = 'https://rickandmortyapi.com/api/character';
-const cardContainer = document.getElementById('card-container')
-const btnPrevious = document.getElementById('btn-previous')
-const btnNext = document.getElementById('btn-next')
-let previousPage, nextPage = '';
+const cardContainer = document.getElementById('card-container');
+const btnPrevious = document.getElementById('btn-previous');
+const btnNext = document.getElementById('btn-next');
+let previousPage, nextPage = null;
 
 async function fetchingData(path) {
     const response = await fetch(path)
@@ -14,13 +14,16 @@ async function fetchingData(path) {
 btnPrevious.addEventListener('click', async () => {
     if (previousPage) {
         loadingInformation(previousPage)
+        moveToTop();
     }
 });
 
 btnNext.addEventListener('click', async () => {
     if (nextPage) {
-        loadingInformation(nextPage)
+        loadingInformation(nextPage);
+        moveToTop();
     }
+    checkActiveButton();
 });
 
 cardContainer.innerHTML = `
@@ -29,13 +32,16 @@ cardContainer.innerHTML = `
         </div>
     </div>
 `;
+
 loadingInformation(API);
 
 async function loadingInformation(path) {
     let { info, results } = await fetchingData(path);
     loadingCards(results);
     nextPage = info.next;
-    previousPage = info.previous;
+    previousPage = info.prev;
+
+    checkActiveButton();
 }
 
 function loadingCards(results) {
@@ -68,3 +74,24 @@ function createCard(name, image, gender, species, status, location) {
     `;
 }
 
+function moveToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+
+function checkActiveButton() {
+    if (previousPage && nextPage) {
+        btnPrevious.classList.remove('disabled')
+        btnNext.classList.remove('disabled')
+    }
+
+    if (!previousPage) {
+        btnPrevious.classList.add('disabled')
+    }
+
+    if (!nextPage) {
+        btnNext.classList.add('disabled');
+    }
+}
