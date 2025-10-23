@@ -23,19 +23,18 @@ btnNext.addEventListener('click', async () => {
         loadingInformation(nextPage);
         moveToTop();
     }
-    checkActiveButton();
 });
-
-cardContainer.innerHTML = `
-    <div class="d-flex justify-content-center alert" >
-        <div class="spinner-border" role="status">
-        </div>
-    </div>
-`;
 
 loadingInformation(API);
 
 async function loadingInformation(path) {
+    cardContainer.innerHTML = `
+        <div class="d-flex justify-content-center alert" >
+            <div class="spinner-border" role="status">
+            </div>
+        </div>
+    `;
+
     let { info, results } = await fetchingData(path);
     loadingCards(results);
     nextPage = info.next;
